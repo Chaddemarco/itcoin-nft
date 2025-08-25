@@ -1,0 +1,13 @@
+# Global options
+{
+    email mmfmilton@icloud.com
+}
+
+# Site-specific configuration
+nft.itcoincto.io {
+    root * /home/administrator/workspace/itcoin-nft/nft-itcoin
+    file_server
+    log {
+        output file /var/log/caddy/access.log
+    }
+}

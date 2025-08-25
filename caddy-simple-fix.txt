@@ -1,0 +1,7 @@
+# Very simple Caddyfile that should work
+# No global options for now to avoid syntax issues
+
+nft.itcoincto.io {
+    root * /home/administrator/workspace/itcoin-nft/nft-itcoin
+    file_server
+}
