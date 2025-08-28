@@ -675,21 +675,26 @@
         // Smooth scrolling for navigation links
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', function(e) {
-                e.preventDefault();
+                const href = this.getAttribute('href');
                 
-                // Close mobile menu if open
-                if (!mobileMenu.classList.contains('hidden')) {
-                    menuToggle.classList.remove('menu-open');
-                    mobileMenu.classList.add('hidden');
+                // Only apply smooth scrolling to internal links (starting with #)
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        menuToggle.classList.remove('menu-open');
+                        mobileMenu.classList.add('hidden');
+                    }
+                    
+                    const targetElement = document.querySelector(href);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
                 }
-                
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                window.scrollTo({
-                    top: targetElement.offsetTop - 80,
-                    behavior: 'smooth'
-                });
+                // For external links, let the default behavior happen (no preventDefault)
             });
         });
         
