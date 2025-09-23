@@ -132,7 +132,7 @@
         <div class="container mx-auto flex justify-between items-center">
             <!-- Logo -->
             <a href="#" class="text-2xl md:text-3xl font-bold font-oswald tracking-wider text-white">
-                <span class="text-accent-teal">IT</span><span class="text-accent-purple">kids</span><span class="text-accent-orange">NFT</span><span class="text-white text-sm ml-2">on Solana</span>
+                <span class="text-accent-teal">it</span><span class="text-accent-purple">KiDs</span><span class="text-accent-orange">NFT</span><span class="text-white text-sm ml-2">on Solana</span>
             </a>
             
             <!-- Desktop Navigation -->
@@ -173,24 +173,26 @@
     <!-- Hero Section -->
     <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0 z-0">
-            <div id="hero-parallax" class="w-full h-full bg-cover bg-center" style="background-image: url('images/00083.png'); opacity: 0.5;"></div>
+            <div id="hero-parallax" class="w-full h-full bg-cover bg-center" style="background-image: url('images/00083.png'); opacity: 0.3;"></div>
+            <!-- Dark overlay for better text readability -->
+            <div class="absolute inset-0 bg-black bg-opacity-40"></div>
         </div>
         <div class="hero-content z-10 text-center px-6 py-20 md:py-0">
-            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold font-oswald mb-4 leading-tight">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold font-oswald mb-4 leading-tight" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">
                 <span class="text-white">MINT</span><br>
                 <span class="text-accent-teal">COMING</span> 
                 <span class="text-accent-purple">SEPT</span> 
                 <span class="text-accent-orange">2025</span>
             </h1>
-            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
                 A renegade collection from the digital underground. Built on Solana
             </p>
-            <a href="#gallery" class="inline-block bg-accent-teal hover:bg-accent-purple text-black font-bold py-3 px-8 rounded-full transition-colors duration-300 transform hover:scale-105">
+            <a href="#gallery" class="inline-block bg-accent-teal hover:bg-accent-purple text-black font-bold py-3 px-8 rounded-full transition-colors duration-300 transform hover:scale-105" style="box-shadow: 0 4px 8px rgba(0,0,0,0.3);">
                 Explore Collection
             </a>
         </div>
         <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.8));">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
             </svg>
         </div>
@@ -811,7 +813,7 @@
             
             setTimeout(() => {
                 heroParallax.style.transition = 'opacity 1s ease-in-out';
-                heroParallax.style.opacity = 1;
+                heroParallax.style.opacity = 0.3; // Maintain 30% opacity for all carousel images
             }, 100);
             
             setTimeout(() => {
