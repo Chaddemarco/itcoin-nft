@@ -6,14 +6,6 @@
     <title>IT KiDs NFT | PRE-SALE IS LIVE!</title>
     <link rel="icon" href="images/itcoin.png" type="image/png">
     
-    <!-- LaunchMyNFT Mint Button Scripts -->
-    <script>
-        window.ownerId = "GHyRY6MJkRCsCY67pGxqpqXjfZtEx6aNbSpKhN8mVyF"
-        window.collectionId = "2Es4EZUCNdbO8PERlkhk"
-    </script>
-    <script type="module" src="https://storage.googleapis.com/scriptslmt/0.1.3/solana.js"></script>
-    <link rel="stylesheet" href="https://storage.googleapis.com/scriptslmt/0.1.3/solana.css">
-    
     <!-- Open Graph / Facebook Meta Tags -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nft.itcoincto.io/">
@@ -148,27 +140,27 @@
         }
         
         /* Enhanced mint button styling */
-        #mint-button-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 2rem;
+        #mint-button {
+            font-size: 1.5rem;
+            padding: 1.5rem 4rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.05em;
+            transform: scale(1.2);
+            background: linear-gradient(135deg, #14b8a6, #a78bfa);
+            color: #000;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(20, 184, 166, 0.6), 0 0 40px rgba(20, 184, 166, 0.4);
+            animation: button-pulse 2s ease-in-out infinite;
+            transition: all 0.3s ease;
+            display: inline-block;
         }
         
-        #mint-button-container button {
-            font-size: 1.5rem !important;
-            padding: 1.5rem 4rem !important;
-            border-radius: 9999px !important;
-            font-weight: bold !important;
-            transform: scale(1.2) !important;
-            box-shadow: 0 0 20px rgba(20, 184, 166, 0.6), 0 0 40px rgba(20, 184, 166, 0.4) !important;
-            animation: button-pulse 2s ease-in-out infinite !important;
-            transition: all 0.3s ease !important;
-        }
-        
-        #mint-button-container button:hover {
-            transform: scale(1.3) !important;
-            box-shadow: 0 0 30px rgba(167, 139, 250, 0.8), 0 0 60px rgba(167, 139, 250, 0.6) !important;
+        #mint-button:hover {
+            transform: scale(1.3);
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.8), 0 0 60px rgba(167, 139, 250, 0.6);
+            background: linear-gradient(135deg, #a78bfa, #14b8a6);
         }
         
         @keyframes button-pulse {
@@ -180,47 +172,15 @@
             }
         }
         
-        /* Mint counter styling */
-        #mint-counter {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 2rem;
-            font-size: 1.5rem;
-            font-weight: bold;
-            font-family: 'Oswald', sans-serif;
-            color: #fff;
-            text-shadow: 0 0 10px rgba(20, 184, 166, 0.8), 
-                         0 0 20px rgba(167, 139, 250, 0.6);
-            animation: counter-glow 3s ease-in-out infinite alternate;
-            letter-spacing: 0.05em;
-        }
-        
-        @keyframes counter-glow {
-            from {
-                text-shadow: 0 0 10px rgba(20, 184, 166, 0.8), 
-                             0 0 20px rgba(167, 139, 250, 0.6);
-            }
-            to {
-                text-shadow: 0 0 15px rgba(167, 139, 250, 0.9), 
-                             0 0 30px rgba(20, 184, 166, 0.7);
-            }
-        }
-        
         @media (max-width: 768px) {
-            #mint-button-container button {
-                font-size: 1.25rem !important;
-                padding: 1.25rem 3rem !important;
-                transform: scale(1.1) !important;
-            }
-            
-            #mint-button-container button:hover {
-                transform: scale(1.15) !important;
-            }
-            
-            #mint-counter {
+            #mint-button {
                 font-size: 1.25rem;
-                margin-top: 1.5rem;
+                padding: 1.25rem 3rem;
+                transform: scale(1.1);
+            }
+            
+            #mint-button:hover {
+                transform: scale(1.15);
             }
         }
     </style>
@@ -285,8 +245,15 @@
             <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
                 A renegade collection from the digital underground. Built on Solana
             </p>
-            <div id="mint-button-container"></div>
-            <div id="mint-counter"></div>
+            <div class="flex justify-center mt-8">
+                <a href="https://launchmynft.io/collections/GHyRY6MJkRCsCY67pGxqpqXjfZtEx6aNbSpKhN8mVyF/2Es4EZUCNdbO8PERlkhk" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   id="mint-button"
+                   class="inline-block">
+                    MINT NOW
+                </a>
+            </div>
         </div>
         <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.8));">
