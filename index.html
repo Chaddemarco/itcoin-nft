@@ -3,8 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT KiDs NFT | Mint Coming October 2025!</title>
+    <title>IT KiDs NFT | PRE-SALE IS LIVE!</title>
     <link rel="icon" href="images/itcoin.png" type="image/png">
+    
+    <!-- LaunchMyNFT Mint Button Scripts -->
+    <script>
+        window.ownerId = "GHyRY6MJkRCsCY67pGxqpqXjfZtEx6aNbSpKhN8mVyF"
+        window.collectionId = "2Es4EZUCNdbO8PERlkhk"
+    </script>
+    <script type="module" src="https://storage.googleapis.com/scriptslmt/0.1.3/solana.js"></script>
+    <link rel="stylesheet" href="https://storage.googleapis.com/scriptslmt/0.1.3/solana.css">
     
     <!-- Open Graph / Facebook Meta Tags -->
     <meta property="og:type" content="website">
@@ -124,6 +132,97 @@
                 left: 30px;
             }
         }
+        
+        /* Neon text effects for hero heading */
+        .neon-text {
+            animation: neon-pulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes neon-pulse {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #14b8a6, 0 0 40px #14b8a6, 0 0 50px #14b8a6;
+            }
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #a78bfa, 0 0 40px #a78bfa, 0 0 50px #a78bfa, 0 0 60px #a78bfa;
+            }
+        }
+        
+        /* Enhanced mint button styling */
+        #mint-button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        
+        #mint-button-container button {
+            font-size: 1.5rem !important;
+            padding: 1.5rem 4rem !important;
+            border-radius: 9999px !important;
+            font-weight: bold !important;
+            transform: scale(1.2) !important;
+            box-shadow: 0 0 20px rgba(20, 184, 166, 0.6), 0 0 40px rgba(20, 184, 166, 0.4) !important;
+            animation: button-pulse 2s ease-in-out infinite !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        #mint-button-container button:hover {
+            transform: scale(1.3) !important;
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.8), 0 0 60px rgba(167, 139, 250, 0.6) !important;
+        }
+        
+        @keyframes button-pulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(20, 184, 166, 0.6), 0 0 40px rgba(20, 184, 166, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(167, 139, 250, 0.8), 0 0 60px rgba(167, 139, 250, 0.6);
+            }
+        }
+        
+        /* Mint counter styling */
+        #mint-counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: 'Oswald', sans-serif;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(20, 184, 166, 0.8), 
+                         0 0 20px rgba(167, 139, 250, 0.6);
+            animation: counter-glow 3s ease-in-out infinite alternate;
+            letter-spacing: 0.05em;
+        }
+        
+        @keyframes counter-glow {
+            from {
+                text-shadow: 0 0 10px rgba(20, 184, 166, 0.8), 
+                             0 0 20px rgba(167, 139, 250, 0.6);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(167, 139, 250, 0.9), 
+                             0 0 30px rgba(20, 184, 166, 0.7);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            #mint-button-container button {
+                font-size: 1.25rem !important;
+                padding: 1.25rem 3rem !important;
+                transform: scale(1.1) !important;
+            }
+            
+            #mint-button-container button:hover {
+                transform: scale(1.15) !important;
+            }
+            
+            #mint-counter {
+                font-size: 1.25rem;
+                margin-top: 1.5rem;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen">
@@ -178,18 +277,16 @@
             <div class="absolute inset-0 bg-black bg-opacity-40"></div>
         </div>
         <div class="hero-content z-10 text-center px-6 py-20 md:py-0">
-            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold font-oswald mb-4 leading-tight" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">
-                <span class="text-white">MINT</span><br>
-                <span class="text-accent-teal">COMING</span> 
-                <span class="text-accent-purple">OCT</span> 
-                <span class="text-accent-orange">2025</span>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold font-oswald mb-6 leading-tight neon-text">
+                <span class="text-white block mb-2">PRE-SALE</span>
+                <span class="text-accent-teal">MINT </span>
+                <span class="text-accent-orange">LIVE!</span>
             </h1>
             <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
                 A renegade collection from the digital underground. Built on Solana
             </p>
-            <a href="#gallery" class="inline-block bg-accent-teal hover:bg-accent-purple text-black font-bold py-3 px-8 rounded-full transition-colors duration-300 transform hover:scale-105" style="box-shadow: 0 4px 8px rgba(0,0,0,0.3);">
-                Explore Collection
-            </a>
+            <div id="mint-button-container"></div>
+            <div id="mint-counter"></div>
         </div>
         <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.8));">
