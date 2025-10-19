@@ -98,6 +98,188 @@
             transform: rotate(-45deg) translate(5px, -5px);
         }
         
+        /* Chatbot Styles */
+        #chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #14b8a6, #a78bfa);
+            color: #000;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(20, 184, 166, 0.5);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: pulse-ring 2s infinite;
+        }
+        
+        #chatbot-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(167, 139, 250, 0.7);
+        }
+        
+        @keyframes pulse-ring {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(20, 184, 166, 0.5), 0 0 0 0 rgba(20, 184, 166, 0.7);
+            }
+            50% {
+                box-shadow: 0 6px 20px rgba(167, 139, 250, 0.7), 0 0 0 10px rgba(167, 139, 250, 0);
+            }
+        }
+        
+        #chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            max-width: calc(100vw - 60px);
+            height: 500px;
+            max-height: calc(100vh - 150px);
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid #14b8a6;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            overflow: hidden;
+        }
+        
+        #chatbot-header {
+            background: linear-gradient(135deg, #14b8a6, #a78bfa);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        #chatbot-header h3 {
+            margin: 0;
+            color: #000;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        #chatbot-header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        #chatbot-header button {
+            background: rgba(0, 0, 0, 0.2);
+            border: none;
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        #chatbot-header button:hover {
+            background: rgba(0, 0, 0, 0.4);
+            transform: scale(1.1);
+        }
+        
+        #chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #chatbot-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        #chatbot-messages::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        #chatbot-messages::-webkit-scrollbar-thumb {
+            background: #14b8a6;
+            border-radius: 3px;
+        }
+        
+        #chatbot-form {
+            padding: 15px;
+            border-top: 1px solid #14b8a6;
+            display: flex;
+            gap: 10px;
+        }
+        
+        #chatbot-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #14b8a6;
+            border-radius: 20px;
+            padding: 10px 15px;
+            color: #fff;
+            font-size: 14px;
+            resize: none;
+            max-height: 100px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        #chatbot-input:focus {
+            outline: none;
+            border-color: #a78bfa;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        #chatbot-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        #chatbot-send {
+            background: linear-gradient(135deg, #14b8a6, #a78bfa);
+            border: none;
+            color: #000;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        #chatbot-send:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(20, 184, 166, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            #chatbot-toggle {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            
+            #chatbot-window {
+                bottom: 80px;
+                right: 20px;
+                left: 20px;
+                width: auto;
+                max-width: none;
+            }
+        }
+        
         /* Section transitions */
         section {
             transition: opacity 0.5s ease;
@@ -676,91 +858,51 @@
         </div>
     </section>
 
+    <!-- AI Chatbot -->
+    <!-- Chatbot Toggle Button -->
+    <button id="chatbot-toggle" aria-label="Open chat">
+        💬
+    </button>
+
+    <!-- Chatbot Window -->
+    <div id="chatbot-window" class="hidden">
+        <div id="chatbot-header">
+            <h3 class="font-oswald">IT KiDs AI Assistant</h3>
+            <div id="chatbot-header-buttons">
+                <button id="chatbot-clear" title="Clear chat" aria-label="Clear chat">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                </button>
+                <button id="chatbot-close" aria-label="Close chat">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="chatbot-messages"></div>
+        <form id="chatbot-form">
+            <textarea 
+                id="chatbot-input" 
+                placeholder="Ask me anything about IT KiDs NFT..." 
+                rows="1"
+                required
+            ></textarea>
+            <button id="chatbot-send" type="submit" aria-label="Send message">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <!-- Chatbot Script -->
+    <script src="chatbot.js"></script>
+
     <!-- JavaScript -->
     <script>
-        // Email form submission
         document.addEventListener('DOMContentLoaded', function() {
-            const emailForm = document.getElementById('email-capture-form');
-            const formMessage = document.getElementById('email-form-message');
-            const successMessage = document.getElementById('success-message');
-            const errorMessage = document.getElementById('error-message');
-            
-            if (emailForm) {
-                emailForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    // Get the email input value
-                    const emailInput = this.querySelector('input[name="email"]');
-                    const email = emailInput.value.trim();
-                    
-                    // Basic client-side validation
-                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                    if (!emailRegex.test(email)) {
-                        showMessage(errorMessage, 'Please enter a valid email address.');
-                        return;
-                    }
-                    
-                    // Disable the submit button to prevent multiple submissions
-                    const submitButton = this.querySelector('button[type="submit"]');
-                    const originalButtonText = submitButton.textContent;
-                    submitButton.disabled = true;
-                    submitButton.textContent = 'Submitting...';
-                    
-                    // Send the data to the server
-                    fetch('/api/submit-email', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({ email }),
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            // Show success message
-                            showMessage(successMessage, data.message || 'Thank you for subscribing!');
-                            // Clear the form
-                            emailInput.value = '';
-                        } else {
-                            // Show error message
-                            showMessage(errorMessage, data.message || 'Error subscribing. Please try again.');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        showMessage(errorMessage, 'Network error. Please try again later.');
-                    })
-                    .finally(() => {
-                        // Re-enable the submit button
-                        submitButton.disabled = false;
-                        submitButton.textContent = originalButtonText;
-                    });
-                });
-            }
-            
-            // Helper function to show messages
-            function showMessage(element, text) {
-                // Hide all messages first
-                successMessage.classList.add('hidden');
-                errorMessage.classList.add('hidden');
-                
-                // Set the message text and show it
-                if (element) {
-                    element.textContent = text;
-                    element.classList.remove('hidden');
-                    formMessage.classList.remove('hidden');
-                    
-                    // Hide the message after 5 seconds
-                    setTimeout(() => {
-                        element.classList.add('hidden');
-                        if (successMessage.classList.contains('hidden') && errorMessage.classList.contains('hidden')) {
-                            formMessage.classList.add('hidden');
-                        }
-                    }, 5000);
-                }
-            }
-        });
-        
         // Mobile menu toggle
         const menuToggle = document.getElementById('menu-toggle');
         const mobileMenu = document.getElementById('mobile-menu');
