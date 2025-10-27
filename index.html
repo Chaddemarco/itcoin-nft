@@ -668,7 +668,41 @@
                     </p>
                 </div>
             </div>
-            <div class="border-t border-gray-800 mt-16 pt-8 text-center">
+            
+            <!-- Email Capture Form -->
+            <div class="border-t border-gray-800 mt-16 pt-8">
+                <div class="max-w-md mx-auto">
+                    <h3 class="text-2xl font-bold font-oswald text-center mb-4">
+                        <span class="text-accent-teal">STAY</span> 
+                        <span class="text-white">IN THE</span> 
+                        <span class="text-accent-purple">LOOP</span>
+                    </h3>
+                    <p class="text-gray-300 text-center mb-6">
+                        Subscribe to get exclusive updates, early access, and special offers.
+                    </p>
+                    <form id="email-capture-form" class="flex flex-col sm:flex-row gap-3">
+                        <input 
+                            type="email" 
+                            name="email" 
+                            placeholder="Enter your email" 
+                            required
+                            class="flex-1 px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-accent-teal transition-colors duration-300"
+                        />
+                        <button 
+                            type="submit"
+                            class="px-6 py-3 bg-accent-teal hover:bg-accent-purple text-black font-bold rounded-lg transition-colors duration-300 whitespace-nowrap"
+                        >
+                            Subscribe
+                        </button>
+                    </form>
+                    <div id="email-form-message" class="mt-4 hidden">
+                        <p id="success-message" class="text-green-400 text-center hidden"></p>
+                        <p id="error-message" class="text-red-400 text-center hidden"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
                 <p class="text-gray-400">
                     &copy; 2025 NFT ITCoin. All rights reserved.
                 </p>
